@@ -1,0 +1,30 @@
+/* Título azul */
+.titulo {
+    color: blue;
+}
+
+/* Botão */
+button {
+    background-color: blue;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+}
+
+/* Barra de resultado */
+.destaque {
+    padding: 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Cores do resultado */
+.aprovado {
+    background-color: lightgreen;
+    color: darkgreen;
+}
+
+.recusado {
+    background-color: lightcoral;
+    color: darkred;
+}

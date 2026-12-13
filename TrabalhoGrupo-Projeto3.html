@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <title>Projeto 3 - Operadores</title>
+    <!-- ESTA LINHA LIGA O HTML AO CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <h2 class="titulo">Validação do Aluno - Projeto 3</h2>
+
+    <!-- Campos para preencher -->
+    <p>
+        Idade do Aluno:
+        <input type="number" id="idadeAluno" value="16">
+    </p>
+
+    <p>
+        <input type="checkbox" id="temAutorizacao" checked>
+        Tem autorização do encarregado (true/false)
+    </p>
+
+    <button onclick="verificar()">Testar Expressões</button>
+
+    <hr>
+
+    <!-- Local onde aparece o resultado -->
+    <div id="resultado"></div>
+
+<script>
+    function verificar() {
+        // 1. Ler os valores das caixas
+        let idade = Number(document.getElementById("idadeAluno").value);
+        let autorizacao = document.getElementById("temAutorizacao").checked;
+
+        // 2. Calcular se pode participar (Idade entre 15 e 18 E autorização verdadeira)
+        let podeIr = (idade >= 15 && idade <= 18) && (autorizacao === true);
+
+        // 3. Escolher a barra verde ou vermelha
+        let barra = "<div class='destaque recusado'>Resultado Final: ❌ RECUSADO (false)</div>";
+        if (podeIr) {
+            barra = "<div class='destaque aprovado'>Resultado Final: ✅ APROVADO (true)</div>";
+        }
+
+        // 4. Mostrar os resultados no ecrã
+        document.getElementById("resultado").innerHTML = 
+            barra +
+            "<b>1. Verificação do Aluno:</b><br>" +
+            "• Idade entre 15 e 18 anos (>= 15 && <= 18): <b>" + (idade >= 15 && idade <= 18) + "</b><br>" +
+            "• Autorização válida (autorizacao === true): <b>" + (autorizacao === true) + "</b><br>" +
+            "• Idade fora do limite (< 15 || > 18): <b>" + (idade < 15 || idade > 18) + "</b><br>" +
+            "• Sem autorização (!autorizacao): <b>" + (!autorizacao) + "</b><hr>" +
+            "<b>2. Comparação Solta vs. Estrita (16 vs. '16'):</b><br>" +
+            "• Comparação solta (16 == '16'): <b>" + (16 == "16") + "</b><br>" +
+            "• Comparação estrita (16 === '16'): <b>" + (16 === "16") + "</b><br>" +
+            "• Diferente estrito (16 !== '16'): <b>" + (16 !== "16") + "</b>";
+    }
+
+    // Executa logo ao abrir a página
+    verificar();
+</script>
+
+</body>
+</html>
